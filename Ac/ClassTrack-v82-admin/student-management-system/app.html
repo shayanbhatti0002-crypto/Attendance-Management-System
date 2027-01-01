@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/favicon.png?v=3">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=3">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Attendance">
+<title>Attendance Management System</title>
+<link rel="canonical" href="{{ORIGIN}}/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Attendance Management System">
+<meta property="og:title" content="Attendance Management System">
+<meta property="og:url" content="{{ORIGIN}}/">
+<meta property="og:image" content="{{ORIGIN}}/icons/og-logo.jpg">
+<meta property="og:image:secure_url" content="{{ORIGIN}}/icons/og-logo.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="1024">
+<meta property="og:image:alt" content="Attendance Management System logo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Attendance Management System">
+<meta name="twitter:image" content="{{ORIGIN}}/icons/og-logo.jpg">
+<meta name="theme-color" content="#06071a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=42">
+<script>
+  try {
+    var t = localStorage.getItem('theme');
+    document.documentElement.dataset.theme = t || 'dark';
+  } catch (e) { document.documentElement.dataset.theme = 'dark'; }
+</script>
+</head>
+<body>
+<div id="boot" class="boot"><div class="spinner lg"></div></div>
+<div id="auth" class="auth hidden"></div>
+
+<div id="app" class="app hidden">
+  <aside id="sidebar" class="sidebar">
+    <div class="brand"><span class="logo"><img src="icons/logo.png" alt="Logo"></span><div><b>Attendance Management System</b><small id="brand-inst">Student Management</small></div></div>
+    <nav id="nav"></nav>
+    <div class="side-foot">
+      <div class="me"><span class="avatar" id="me-av">?</span><div><small>Signed in as</small><b id="me-email"></b></div></div>
+      <button class="btn ghost-light block" data-global="logout" id="logout-btn"></button>
+    </div>
+  </aside>
+  <div id="scrim" class="scrim"></div>
+  <div class="content">
+    <header class="topbar no-print">
+      <button class="icon-btn only-mobile" data-global="menu" id="menu-btn" aria-label="Menu"></button>
+      <h1 id="page-title">Dashboard</h1>
+      <div class="spacer"></div>
+      <button class="sync hidden" id="sync" data-global="sync" type="button"><i></i><span></span></button>
+      <span class="live" id="live" title="Realtime connection"><i></i><span>Connecting</span></span>
+      <button class="icon-btn" data-global="theme" id="theme-btn" aria-label="Toggle dark mode"></button>
+    </header>
+    <main id="main" class="main"></main>
+    <nav id="bnav" class="bnav no-print" aria-label="Quick navigation"></nav>
+  </div>
+</div>
+
+<div id="modal-root"></div>
+<div id="toasts"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="config.js"></script>
+<script src="offline.js"></script>
+<script src="scene3d.js"></script>
+<script src="importer.js"></script>
+<script src="app.js"></script>
+<script src="ui.js"></script>
+<script>if("serviceWorker" in navigator && /^https?:/.test(location.protocol)) window.addEventListener("load", function(){ navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch(function(){}); });</script>
+</body>
+</html>
